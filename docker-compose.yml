@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///./anomaly_detection.db
+      UPLOAD_DIR: /app/uploads
+      LLM_PROVIDER: mock
+    volumes:
+      - backend_uploads:/app/uploads
+      - ./datasets:/datasets:ro
+    working_dir: /app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend_uploads:
